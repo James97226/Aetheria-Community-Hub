@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheria Community Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .site-header {
+            background: #222;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .header-actions button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: #333;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .hero-icon {
+            font-size: 50px;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            background: white;
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .nav-tabs button {
+            background: white;
+            border: none;
+            padding: 12px 18px;
+            font-size: 16px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tabs button.active {
+            border-bottom: 3px solid #3498db;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Forum Sections */
+        .forum-section {
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            background: #3498db;
+            color: white;
+            padding: 10px 15px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .forum-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .forum-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .item-meta {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .badge {
+            background: #ddd;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            float: right;
+        }
+
+        /* Stats & Info Boxes */
+        .info-box {
+            background: white;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .info-box h3 {
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        /* Login Form */
+        .login-form {
+            background: white;
+            border-radius: 6px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .form-tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .form-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+            cursor: pointer;
+        }
+
+        .form-tab.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .checkbox-row input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .forgot-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        }
+
+        .bottom-nav button {
+            background: none;
+            border: none;
+            font-size: 16px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .bottom-nav button span {
+            display: block;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background: #1a1a1a;
+            color: #eee;
+        }
+
+        body.dark-mode .forum-section,
+        body.dark-mode .info-box,
+        body.dark-mode .login-form,
+        body.dark-mode .nav-tabs,
+        body.dark-mode .bottom-nav {
+            background: #2d2d2d;
+            color: #eee;
+        }
+
+        body.dark-mode input {
+            background: #444;
+            border-color: #555;
+            color: white;
+        }
+    </style>
+</head>
+<body id="page-body">
+
+    <!-- Site Header -->
+    <header class="site-header">
+        <button style="background:none; border:none; color:white; font-size:24px;">✕</button>
+        <h1 class="site-title">Aetheria Community Hub</h1>
+        <div class="header-actions">
+            <button>🔍</button>
+            <button onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Dropdown Menu -->
+    <div id="dropdown-menu" style="display:none; position:absolute; top:60px; right:20px; background:#222; color:white; border-radius:4px; box-shadow:0 2px 10px rgba(0,0,0,0.3); min-width:180px; z-index:100;">
+        <div style="padding:10px 15px; cursor:pointer;" onclick="showSection('home')">🏠 Home</div>
+        <div style="padding:10px 15px; cursor:pointer;" onclick="showSection('latest')">🖼️ Latest Images</div>
+        <div style="padding:10px 15px; cursor:pointer;" onclick="showSection('register')">👤 Register</div>
+        <div style="padding:10px 15px; cursor:pointer;" onclick="showSection('login')">⚡ Log In</div>
+        <div style="padding:10px 15px; cursor:pointer;" onclick="alert('Web version coming soon!')">🖥️ Web Version</div>
+        <div style="padding:10px 15px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+            🌙 Dark Mode
+            <label class="switch">
+                <input type="checkbox" id="dark-toggle" onchange="toggleDarkMode()">
+                <span style="width:40px; height:20px; background:#666; border-radius:20px; position:relative; cursor:pointer;">
+                    <span style="width:16px; height:16px; background:white; border-radius:50%; position:absolute; top:2px; left:2px; transition:0.2s;" id="dark-slider"></span>
+                </span>
+            </label>
+        </div>
+        <div style="padding:10px 15px; cursor:pointer;">🍪 Cookies</div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero-section">
+        <div class="hero-icon">💬</div>
+        <p>A welcoming online community where members can share ideas, exchange knowledge, participate in meaningful discussions, and connect with others.</p>
+        <button class="btn-primary" onclick="alert('Registration page would open here!')">👤+ Join the forum Aetheria Community Hub</button>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs" id="main-nav">
+        <button class="active" onclick="switchTab('index')">🏠 Index</button>
+        <button onclick="switchTab('discussions')">🗨️ Latest Discussions</button>
+        <button onclick="switchTab('topics')">🔄 Latest Topics Posted</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" id="main-content">
+
+        <!-- Forum Section -->
+        <div class="forum-section" id="forum-index">
+            <div class="section-header">
+                Forum
+                <span>⌃</span>
+            </div>
+            <div class="forum-item">
+                <span class="badge">1</span>
+                <div class="item-title">Your first forum</div>
+                <div class="item-meta">
+                    🗨️ <a href="#" style="color:#3498db;">Your first subject</a><br>
+                    Latest post from <strong>Admin</strong>, Today at 12:49 pm
+                </div>
+            </div>
+            <div class="forum-item">
+                <span class="badge">1</span>
+                <div class="item-title">Your first classifieds section</div>
+                <div class="item-meta">🗨️ Section ready for use</div>
+            </div>
+        </div>
+
+        <!-- Latest Topics -->
+        <div class="forum-section" id="latest-topics">
+            <div class="section-header" style="background:#00b894;">
+                🕐 Latest Topics
+            </div>
+            <div class="forum-item">
+                <div class="item-meta">🗨️ Your first subject<br>Today at 12:49 pm - <strong>Admin</strong></div>
+            </div>
+        </div>
+
+        <!-- Most Viewed -->
+        <div class="forum-section">
+            <div class="section-header" style="background:#6c5ce7;">
+                👁️ Most Viewed Topics
+            </div>
+            <div class="forum-item">
+                <div class="item-meta">🗨️ Your first subject</div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="info-box">
+            <h3>📊 Statistics</h3>
+            <p>Our users have posted a total of <strong>1 article</strong></p>
+            <p>We have <strong>1 registered user</strong></p>
+            <p>The newest registered user is <strong>Admin</strong></p>
+        </div>
+
+        <!-- Who's Online -->
+        <div class="info-box">
+            <h3>👥 Who is Online?</h3>
+            <p>In total there is <strong>1 user online</strong> :: 0 Registered, 0 Hidden and 1 Guest</p>
+            <p style="margin-top:8px; font-size:14px; color:#666;">Most users ever online was 7 on Thu Dec 03, 2026 1:03 pm</p>
+        </div>
+
+        <!-- Login Form (Hidden by Default) -->
+        <div class="login-form" id="login-section" style="display:none;">
+            <h2 style="margin-bottom:20px;">Log In</h2>
+            <div class="form-tabs">
+                <div class="form-tab active">🔑 Password</div>
+                <div class="form-tab">✉️ Login Link</div>
+            </div>
+            <input type="text" placeholder="Username">
+            <input type="password" placeholder="Password">
+            <div class="checkbox-row">
+                <input type="checkbox" id="remember">
+                <label for="remember">Keep me logged</label>
+            </div>
+            <button class="btn-primary" style="width:100%; margin-top:10px;">Log in</button>
+            <a href="#" class="forgot-link">I forgot my password</a>
+        </div>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button onclick="showSection('home')">🏠<span>Home</span></button>
+        <button onclick="showSection('latest')">📈<span>Last</span></button>
+        <button onclick="showSection('login')">⚡<span>Log in</span></button>
+    </nav>
+
+    <script>
+        // Toggle dropdown menu
+        function toggleMenu() {
+            const menu = document.getElementById('dropdown-menu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Switch tabs
+        function switchTab(tabName) {
+            document.querySelectorAll('.nav-tabs button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Simple tab switching demo
+            if (tabName === 'index') {
+                document.getElementById('forum-index').style.display = 'block';
+                document.getElementById('latest-topics').style.display = 'block';
+            }
+        }
+
+        // Show sections
+        function showSection(section) {
+            document.getElementById('dropdown-menu').style.display = 'none';
+            
+            document.getElementById('hero-section').style.display = 'block';
+            document.getElementById('main-content').style.display = 'block';
+            document.getElementById('login-section').style.display = 'none';
+            
+            if (section === 'login') {
+                document.getElementById('login-section').style.display = 'block';
+                document.getElementById('hero-section').style.display = 'none';
+            }
+            if (section === 'register') {
+                alert('Registration page would show here!');
+            }
+        }
+
+        // Dark mode toggle
+        let darkMode = false;
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            const body = document.getElementById('page-body');
+            const slider = document.getElementById('dark-slider');
+            
+            if (darkMode) {
+                body.classList.add('dark-mode');
+                slider.style.left = '22px';
+                slider.style.background = '#3498db';
+            } else {
+                body.classList.remove('dark-mode');
+                slider.style.left = '2px';
+                slider.style.background = 'white';
+            }
+        }
+    </script>
+
+</body>
+</html>
